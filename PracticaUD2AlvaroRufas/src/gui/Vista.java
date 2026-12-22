@@ -3,38 +3,104 @@ package gui;
 import com.github.lgooddatepicker.components.DateTimePicker;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
 
-public class Vista {
-    public JPanel panel1;
-    public JTabbedPane tabbedPane1;
-    public JPanel JPanelArticulos;
-    public JPanel JPanelMarcas;
-    public JPanel JPanelClientes;
-    public JTextField txtNombreArticulo;
-    public JTextField txtCodigoDelProducto;
-    public JTextField txtPrecioArticulo;
-    public JComboBox categoriaCMB;
-    public JButton btnAnadirArticulo;
-    public JButton btnModificarArticulo;
-    public JButton btnEliminarArticulo;
-    public JTable articulosTabla;
-    public JTextField txtNombreMarca;
-    public DateTimePicker fechaDeAlta;
-    public JComboBox paisCMB;
-    public DateTimePicker fechaFundacionMarca;
-    public JTextField txtWeb;
-    public JTextField txtContactoMarcas;
-    public JButton btnAnadirMarca;
-    public JButton btnModificarMarca;
-    public JButton btnEliminarMarca;
-    public JTable marcasTabla;
-    public JTextField txtNombreCliente;
-    public JTextField txtApellidos;
-    public JTextField txtDNI;
-    public DateTimePicker fechaNacimientoCliente;
-    public JComboBox nivelClienteCMB;
-    public JButton btnAnadirCliente;
-    public JButton btnModificarCliente;
-    public JButton btnEliminarCliente;
-    public JTable clienteTabla;
+public class Vista extends JFrame{  //ACRODARSE QUE EXTIENDE DE JFRAME
+    JTabbedPane tabbedPane1;
+    JPanel panel1;
+    private final static String TITULO_FRAME="Tienda Invierno";
+
+    //ARTICULOS
+    JPanel JPanelArticulos;
+    JTextField txtNombreArticulo;
+    JTextField txtCodigoDelProducto;
+    JTextField txtPrecioArticulo;
+    JComboBox categoriaCMB;
+    JButton btnAnadirArticulo;
+    JButton btnModificarArticulo;
+    JButton btnEliminarArticulo;
+    JTable articulosTabla;
+
+    //MARCAS
+    JPanel JPanelMarcas;
+    JTextField txtNombreMarca;
+    DateTimePicker fechaDeAlta;
+    JComboBox paisCMB;
+    DateTimePicker fechaFundacionMarca;
+    JTextField txtWeb;
+    JTextField txtContactoMarcas;
+    JButton btnAnadirMarca;
+    JButton btnModificarMarca;
+    JButton btnEliminarMarca;
+    JTable marcasTabla;
+
+    //CLIENTES
+    JPanel JPanelClientes;
+    JTextField txtNombreCliente;
+    JTextField txtApellidos;
+    JTextField txtDNI;
+    DateTimePicker fechaNacimientoCliente;
+    JComboBox nivelClienteCMB;
+    JButton btnAnadirCliente;
+    JButton btnModificarCliente;
+    JButton btnEliminarCliente;
+    JTable clienteTabla;
+
+    //DEFAULT TABLE MODEL
+    DefaultTableModel dtmArticulos;
+    DefaultTableModel dtmMarca;
+    DefaultTableModel dtmClientes;
+
+    //Item Menu
+    JMenuItem itemConectar;
+    JMenuItem itemDesconectar;
+    JMenuItem itemSalir;
+    OptionDialog optionDialog;
+
+    public Vista() {
+        super(TITULO_FRAME);
+        initFrame();
+    }
+
+    private void initFrame() {
+        this.setContentPane(panel1);    //IMPORTANTE PONER EL THIS
+        this.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        this.setSize(new Dimension(this.getWidth()+600, this.getHeight()+450));
+        this.setLocationRelativeTo(null);
+        this.setVisible(true);
+        setMenu();
+    }
+
+    private void setMenu(){
+        JMenuBar barra = new JMenuBar();
+        JMenu menu = new JMenu("OPCIONES");
+
+        itemConectar = new JMenuItem("Conectar");
+        itemConectar.setActionCommand("Conectar");
+
+        itemDesconectar = new JMenuItem("Desconectar");
+        itemDesconectar = new JMenuItem("Desconectar");
+
+        itemSalir = new JMenuItem("Salir");
+        itemSalir.setActionCommand("Salir");
+
+        menu.add(itemConectar);
+        menu.add(itemDesconectar);
+        menu.add(itemSalir);
+        barra.add(menu);
+        barra.add(Box.createHorizontalGlue());
+        this.setJMenuBar(barra);
+    }
+
+    private void setDefaultTableModels(){
+        this.dtmArticulos = new DefaultTableModel();
+        this.articulosTabla.setModel(dtmArticulos);
+
+        this.dtmMarca = new DefaultTableModel();
+        this.marcasTabla.setModel(dtmMarca);
+
+        this.dtmClientes = new DefaultTableModel();
+        this.clienteTabla.setModel(dtmClientes);
+    }
 }
