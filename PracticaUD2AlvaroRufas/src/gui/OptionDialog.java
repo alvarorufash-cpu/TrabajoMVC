@@ -4,12 +4,12 @@ import javax.swing.*;
 import java.awt.*;
 
 public class OptionDialog extends JDialog{
-    private JTextField txtIP;
-    private JTextField txtUsuario;
-    private JTextField txtContrasena;
-    private JTextField txtContrasenaAdministrador;
-    public JButton btnGuardar;
-    private Frame owner;
+    JTextField txtIP;
+    JTextField txtUsuario;
+    JTextField txtContrasena;
+    JTextField txtContrasenaAdministrador;
+    JButton btnGuardar;
+    Frame owner;
 
     public OptionDialog(Frame owner) {
         super(owner, "Conectar", true);

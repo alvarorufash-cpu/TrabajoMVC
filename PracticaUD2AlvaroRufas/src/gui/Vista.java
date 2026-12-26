@@ -1,5 +1,8 @@
 package gui;
 
+import base.enums.CategoriaArticulo;
+import base.enums.NivelCliente;
+import base.enums.PaisMarca;
 import com.github.lgooddatepicker.components.DateTimePicker;
 
 import javax.swing.*;
@@ -58,6 +61,11 @@ public class Vista extends JFrame{  //ACRODARSE QUE EXTIENDE DE JFRAME
     JMenuItem itemSalir;
     OptionDialog optionDialog;
 
+    //OptionDialog
+    JDialog adminPasswordDialog;
+    JButton btnValidar;
+    JPasswordField adminPassword;
+
     public Vista() {
         super(TITULO_FRAME);
         initFrame();
@@ -68,8 +76,12 @@ public class Vista extends JFrame{  //ACRODARSE QUE EXTIENDE DE JFRAME
         this.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         this.setSize(new Dimension(this.getWidth()+600, this.getHeight()+450));
         this.setLocationRelativeTo(null);
-        this.setVisible(true);
+        optionDialog = new OptionDialog(this);
+        setAdminDialog();
         setMenu();
+        setDefaultTableModels();
+        setEnums();
+        this.setVisible(true);
     }
 
     private void setMenu(){
@@ -80,7 +92,7 @@ public class Vista extends JFrame{  //ACRODARSE QUE EXTIENDE DE JFRAME
         itemConectar.setActionCommand("Conectar");
 
         itemDesconectar = new JMenuItem("Desconectar");
-        itemDesconectar = new JMenuItem("Desconectar");
+        itemDesconectar.setActionCommand("Desconectar");
 
         itemSalir = new JMenuItem("Salir");
         itemSalir.setActionCommand("Salir");
@@ -91,6 +103,43 @@ public class Vista extends JFrame{  //ACRODARSE QUE EXTIENDE DE JFRAME
         barra.add(menu);
         barra.add(Box.createHorizontalGlue());
         this.setJMenuBar(barra);
+    }
+
+    private void setAdminDialog(){
+        btnValidar = new JButton("Validar");
+        btnValidar.setActionCommand("opciones");
+
+        adminPassword = new JPasswordField();
+
+        Object[] options = new Object[]{adminPassword, btnValidar};
+        JOptionPane jop = new JOptionPane("Introduce la contraseña", JOptionPane.WARNING_MESSAGE, JOptionPane.YES_NO_OPTION, null, options);
+
+        adminPasswordDialog = new JDialog(this, "Conectar", true);
+        adminPasswordDialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+        adminPasswordDialog.setContentPane(jop);
+        adminPasswordDialog.pack();
+        adminPasswordDialog.setLocationRelativeTo(this);
+    }
+
+    private void setEnums(){
+        for (CategoriaArticulo categoria: CategoriaArticulo.values()) {
+            categoriaCMB.addItem(categoria.getRopa());
+        }
+        categoriaCMB.setSelectedIndex(-1);
+
+
+        for (NivelCliente nivel: NivelCliente.values()) {
+            nivelClienteCMB.addItem(nivel.getNivel());
+        }
+        nivelClienteCMB.setSelectedIndex(-1);
+
+
+        for (PaisMarca marca: PaisMarca.values()) {
+            paisCMB.addItem(marca.getPais());
+        }
+        paisCMB.setSelectedIndex(-1);
+
+
     }
 
     private void setDefaultTableModels(){
